@@ -1,0 +1,44 @@
+:root { --paper: #faf8f3; --ink: #1b1a17; --muted: #6b665c; --rule: #d9d3c5; --accent: #8a2a1c; --chip: #ece7da;
+  --up: #1f7a45; --down: #b3261e; --hi: #8a2a1c; --mid: #a0662a; --lo: #8c877b; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #151412; --ink: #ece8df; --muted: #a39d90;
+  --rule: #34312b; --accent: #e07a5f; --chip: #26241f; --up: #5fc48a; --down: #f0766b; --hi: #e07a5f; --mid: #d9a05b; --lo: #8c877b; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #151412; --ink: #ece8df; --muted: #a39d90; --rule: #34312b; --accent: #e07a5f; --chip: #26241f;
+  --up: #5fc48a; --down: #f0766b; --hi: #e07a5f; --mid: #d9a05b; --lo: #8c877b; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: inherit; text-decoration: none; } a:hover { text-decoration: underline; }
+.mast { text-align: center; padding: 22px 16px 10px; border-bottom: 3px double var(--ink); max-width: 1100px; margin: 0 auto; }
+.mast .name { font: 700 clamp(34px, 7vw, 60px)/1 "Old English Text MT", "UnifrakturCook", Georgia, "Times New Roman", serif; letter-spacing: .5px; margin: 6px 0; }
+.mast .date, .mast .sub { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 1px; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; max-width: 1100px; margin: 0 auto; padding: 8px 16px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.tabs a { padding: 5px 11px; border-radius: 999px; white-space: nowrap; font-size: 13.5px; color: var(--muted); }
+.tabs a.on { background: var(--ink); color: var(--paper); text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 14px 16px 30px; }
+.strip { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 4px 0 12px; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.q { display: flex; gap: 6px; align-items: baseline; } .qn { color: var(--muted); } .qv { font-variant-numeric: tabular-nums; font-weight: 600; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+.lead { padding: 18px 0 16px; border-bottom: 1px solid var(--rule); }
+.kicker { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.lead h1 { font: 700 clamp(24px, 4vw, 36px)/1.15 Georgia, "Times New Roman", serif; margin: 6px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.block h2 { font: 700 13px/1 -apple-system, sans-serif; text-transform: uppercase; letter-spacing: 1.2px; margin: 20px 0 4px;
+  padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.list { list-style: none; margin: 0; padding: 0; }
+.story { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.story a { font: 600 16px/1.3 Georgia, "Times New Roman", serif; }
+.meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.orig { display: block; color: var(--muted); font-size: 13px; }
+.sc { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 700; font-size: 13px;
+  background: var(--chip); color: var(--lo); font-variant-numeric: tabular-nums; }
+.sc.s7, .sc.s8 { color: var(--mid); } .sc.s9, .sc.s10 { background: var(--hi); color: var(--paper); }
+.cov { border-bottom: 1px dotted var(--muted); cursor: help; }
+.tick { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 5px; margin-right: 6px; border: 1px solid var(--rule); border-radius: 4px; }
+.empty { color: var(--muted); padding: 14px 0; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; margin: 18px 0 6px; }
+.quotes { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.quotes th { color: var(--muted); font-weight: 500; font-size: 12px; text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--ink); }
+.quotes td { padding: 5px 6px; border-bottom: 1px solid var(--rule); } .num { text-align: right; }
+.spark polyline { fill: none; stroke-width: 1.5; } .spark.up polyline { stroke: var(--up); } .spark.down polyline { stroke: var(--down); }
+@media (max-width: 560px) { .sp { display: none; } .quotes { font-size: 13px; } }
+footer { max-width: 1100px; margin: 0 auto; padding: 14px 16px 40px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--rule); }
